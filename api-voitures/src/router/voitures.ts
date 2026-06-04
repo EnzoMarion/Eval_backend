@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "../../prisma";
 import { Router } from "express";
 import { checkToken } from "../middlewares/checkToken";
 
@@ -6,10 +6,15 @@ const prisma = new PrismaClient();
 
 export const voituresRouter = Router();
 
-voituresRouter.get("/get-all", async (req, res) => {
-    const voitures = await prisma.voiture.findMany();
-    res.json(voitures);
+voituresRouter.get("/", checkToken(), async (req, res) => {
+    try {
+        const voitures = await prisma.voiture.findMany();
+        res.json(voitures);
+    } catch (error) {
+        res.status(500).send("erreur du serveur");
+    }
 });
+
 
 voituresRouter.get("/get-this-one", async (req, res) => {
     const id = parseInt(req.query.id as string);
@@ -25,7 +30,7 @@ voituresRouter.post("/create", checkToken, async (req, res) => {
     else {
         const newVoiture = await prisma.voiture.create({
             data: {
-                name, 
+                name,
                 price
             }
         });
