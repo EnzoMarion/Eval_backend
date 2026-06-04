@@ -2,3 +2,31 @@
 
 ### GET all schistes
 GET {{baseUrl}}/api/schistes
+
+### GET un schiste avec ID
+GET {{baseUrl}}/api/schistes/1
+
+### Créer un nouveau schiste
+POST {{baseUrl}}/api/schistes
+Content-Type: application/json
+
+{
+  "nom": "Obsidienne",
+  "origine": "Bretagne",
+  "profondeur": 150.5,
+  "description": "Roche noir"
+}
+
+### Mettre à jour
+PUT {{baseUrl}}/api/schistes/4
+Content-Type: application/json
+
+{
+  "nom": "Obsidienne",
+  "origine": "Bretagne",
+  "profondeur": 200.0,
+  "description": "Roche bleue"
+}
+
+### Supprimer un schiste avec ID
+DELETE {{baseUrl}}/api/schistes/4
