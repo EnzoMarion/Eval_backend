@@ -1,5 +1,6 @@
 # create a variable for token
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicHNldWRvIjoidGhvbWFzbGFmb3JnZUBnbWFpbC5jb20iLCJtb3RkcGFzc2UiOiIkMmIkMTAkVkNCeURSY0lyM1hyVTVWeS96anhvZXFST1JIU2pqa1dyMm9uNDAudjlRSUpiTjlmR1hxcDYiLCJpYXQiOjE3ODA1MjYwODZ9.hVMt3rzu9pR-sRSbTcMm6owWqn_7zDDcC7586kGz9UM
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicHNldWRvIjoidGhvbWFzbGFmb3JnZUBnbWFpbC5jb20iLCJtb3RkcGFzc2UiOiIkMmIkMTAkVFFjRXdMTFZZcnNIMUNuenA2UkVKT0ZHcC9RRGR2dzgzbjNJOFc1RzZseFR0WVU1TEpFckciLCJpYXQiOjE3ODA1Nzk3Njl9.ZazVdTDqn8qKcSG_25t1Mz8zcG3BhPzfZzdBtFKlVFo
+@basicAuth = Basic YWRtaW46YWRtaW4xMjM0
 
 ### Register
 POST http://localhost:1992/auth/local/register
@@ -30,7 +31,7 @@ Authorization: Bearer {{token}}
 ### Create voiture (body wrapped in data)
 POST http://localhost:1992/voitures/create
 Content-Type: application/json
-Authorization: Bearer {{token}}
+Authorization: {{basicAuth}}
 
 {
   "data": {
@@ -40,9 +41,9 @@ Authorization: Bearer {{token}}
 }
 
 ### Update voiture (PATCH, id in path, body wrapped in data)
-PATCH http://localhost:1992/voitures/update/1
+PATCH http://localhost:1992/voitures/update/3
 Content-Type: application/json
-Authorization: Bearer {{token}}
+Authorization: {{basicAuth}}
 
 {
   "data": {
@@ -52,5 +53,5 @@ Authorization: Bearer {{token}}
 }
 
 ### Delete voiture (by query param)
-DELETE http://localhost:1992/voitures/delete?id=1
-Authorization: Bearer {{token}}
+DELETE http://localhost:1992/voitures/delete?id=3
+Authorization: {{basicAuth}}
