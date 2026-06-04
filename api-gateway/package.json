@@ -11,7 +11,10 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "http-proxy-middleware": "^3.0.5",
+    "next-http-proxy-middleware": "^1.2.8",
+    "proxy": "^4.0.0"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",

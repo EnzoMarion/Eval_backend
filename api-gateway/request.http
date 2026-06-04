@@ -1,0 +1,67 @@
+@basicAuth = Basic YWRtaW46YWRtaW4xMjM0
+@url = http://localhost:3000
+
+GET {{url}}
+
+### Tout les cailloux
+GET {{url}}/schistes
+
+### Un caillou
+GET {{url}}/schistes/1
+
+### Créer un caillou
+POST {{url}}/schistes
+Content-Type: application/json
+
+{
+  "nom": "Obsidienne",
+  "origine": "Bretagne",
+  "profondeur": 150.5,
+  "description": "Noir"
+}
+
+### Supprimer un caillou
+DELETE {{url}}/schistes/6
+
+### Modifier un caillou
+PUT {{url}}/schistes/6
+Content-Type: application/json
+
+{
+  "nom": "Obsidienne",
+  "origine": "Normandie",
+  "profondeur": 150.5,
+  "description": "Noir et bleuté"
+}
+
+### Toutes les voitures
+GET {{url}}/voitures/get-all
+
+### créer une voiture
+POST {{url}}/voitures/create
+Content-Type: application/json
+Authorization: {{basicAuth}}
+
+{
+  "data": {
+    "name": "Clio 5",
+    "price": 20000
+  }
+}
+
+### modifier une voiture
+PATCH {{url}}/voitures/update/1
+Content-Type: application/json
+Authorization: {{basicAuth}}
+
+{
+  "data": {
+    "name": "BMW",
+    "price": 25100
+  }
+}
+
+
+### supprimer une voiture
+DELETE {{url}}/voitures/delete?id=1
+Authorization: {{basicAuth}}
